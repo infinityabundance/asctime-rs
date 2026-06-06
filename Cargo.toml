@@ -1,0 +1,29 @@
+[package]
+name = "asctime-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Rust port of upstream tzcode asctime.c legacy fixed-format time formatting"
+license = "BSD-3-Clause"
+repository = "https://github.com/infinityabundance/asctime-rs"
+homepage = "https://github.com/infinityabundance/asctime-rs"
+authors = ["infinityabundance"]
+keywords = ["tzdb", "asctime", "ctime", "tzcode", "time"]
+categories = ["date-and-time"]
+readme = "README.md"
+exclude = ["lab/", "reports/", "fuzz/", "tests/fixtures/oracle/", ".gitignore", "STATUS.md"]
+
+[lib]
+name = "asctime"
+path = "src/lib.rs"
+
+[features]
+fuzzing = []
+
+# No runtime dependencies: a self-contained port of asctime.c's formatting.
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
